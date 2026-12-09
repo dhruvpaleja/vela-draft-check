@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Inter Display"; src: url("./fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JBMono"; src: url("./fonts/jb400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter Display", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "JBMono", ui-monospace, monospace;
+  --color-ink: #0b1020;
+  --color-navy: #0f1729;
+  --color-plum: #2a0066;
+  --color-violet: #737de7;
+  --color-violet2: #4f58c9;
+  --color-lav: #e3e4fa;
+  --color-mist: #f5f4fd;
+  --color-line: #e4e6f3;
+  --color-mute: #5b6074;
+  --color-hold: #c0262d;
+  --color-fix: #b45309;
+  --color-ok: #127a4a;
+}
+
+html { background: #fff; color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-lav); }
+.kin { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; word-spacing: 0.06em; }
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; font-variant-ligatures: none; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.2rem; border-radius: 10px; font-size: 15px; font-weight: 600; transition: transform .2s, background .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-v { background: var(--color-violet); color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), 0 8px 22px -10px rgba(115,125,231,.9); }
+.btn-v:hover { background: var(--color-violet2); }
+.btn-ghost { background: #fff; border: 1px solid var(--color-line); }
+.frame { background: #fff; border: 1px solid var(--color-line); border-radius: 16px; }
+.wash { background: radial-gradient(60% 70% at 20% 0%, #ece9fd 0%, rgba(255,255,255,0) 60%), radial-gradient(50% 60% at 90% 10%, #e8ecfd 0%, rgba(255,255,255,0) 60%), #fff; }
+@keyframes marq { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marq { animation: marq 70s linear infinite; }
+.marq:hover { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0 } }
+.caret { animation: blink 1s steps(1) infinite; }
+mark.f-high { background: #fde2e3; color: #8f1d22; border-bottom: 2px solid var(--color-hold); border-radius: 3px; }
+mark.f-medium { background: #fdf0dc; color: #7a3a06; border-bottom: 2px solid var(--color-fix); border-radius: 3px; }
+mark.f-low { background: var(--color-lav); color: var(--color-ink); border-bottom: 2px solid var(--color-violet); border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .marq, .caret { animation: none; } }
